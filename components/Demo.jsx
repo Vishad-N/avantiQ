@@ -31,7 +31,7 @@ export function DemoProvider({ children }) {
     const data = Object.fromEntries(new FormData(e.currentTarget));
     setState({ step: 'sending' });
     try {
-      const r = await fetch('/api/demo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, page: location.href }) });
+      const r = await fetch('/api/demo.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, page: location.href }) });
       if (r.ok) return setState({ step: 'sent' });
       const body = await r.json().catch(() => ({}));
       setState({ step: 'failed', message: body.error });

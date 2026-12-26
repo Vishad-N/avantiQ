@@ -7,6 +7,7 @@ export default function HeroField() {
   const ref = useRef(null);
   const motion = useMotion();
   useEffect(() => {
+    if (matchMedia('(max-width:640px)').matches) return; // hidden on phones
     const cv = ref.current, hero = cv.parentElement, ctx = cv.getContext('2d');
     let W = 0, H = 0, dots = [], px = 0, py = 0, ox = 0, oy = 0, near = false, seen = true, raf = 0;
     const size = () => {

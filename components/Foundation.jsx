@@ -21,6 +21,8 @@ export default function Foundation() {
 
   /* show the problem first, then let the platform solve it once it is on screen */
   useEffect(() => {
+    // phones start on the compact 'with' view, so the page height never shifts under a scroll
+    if (matchMedia('(max-width:640px)').matches) return setShared(true);
     let timer;
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting || touched.current) return;

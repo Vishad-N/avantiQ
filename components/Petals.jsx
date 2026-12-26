@@ -2,18 +2,19 @@
 import { useEffect, useRef } from 'react';
 import { useMotion } from '@/lib/motion';
 
-/* Closing background: slat petals that fly in from off screen and join at the Q.
+/* Closing background: slat petals that fly in from off screen and join in the middle of the section.
    Adapted from originkit.dev "Slat Knot Loop" (React/Framer) to plain WebGL2. */
 export default function Petals() {
   const ref = useRef(null);
   const motion = useMotion();
   useEffect(() => {
+    if (matchMedia('(max-width:640px)').matches) return; // hidden on phones
     const canvas = ref.current, sec = canvas.closest('.close');
     const gl = canvas.getContext('webgl2', { antialias:true, premultipliedAlpha:true, powerPreference:'low-power' });
     if (!gl) return;                     /* without WebGL2 the section is simply as before */
     const still = !motion;
     const rgb = n => { const h = getComputedStyle(document.documentElement).getPropertyValue('--' + n).trim().slice(1); return [0,2,4].map(i => parseInt(h.slice(i, i+2), 16) / 255); };
-    const q = sec.querySelector('.mini'), texts = [sec.querySelector('h2'), sec.querySelector('.btn')];
+    const q = sec.querySelector('.mini'), mid = sec.querySelector('.wrap'), texts = [sec.querySelector('h2'), sec.querySelector('.btn')];
 
     const MAX = 380, LOBES = 5, LOOP = .8, DEPTH = .34, SEG = 24, WHITE_EVERY = 23;
 
@@ -109,7 +110,9 @@ export default function Petals() {
       const box = sec.getBoundingClientRect(), qr = q.getBoundingClientRect();
       const qx = qr.left - box.left + qr.width/2, qy = qr.top - box.top + qr.height/2;
       const unit = 2 / H;                                   /* world units per css pixel at z = 0 */
-      const ox = qx/W*2 - 1, oy = 1 - qy/H*2;               /* the loop is centred on the Q */
+      const mr = mid.getBoundingClientRect();
+      const cx = mr.left - box.left + mr.width/2, cy = mr.top - box.top + mr.height/2;
+      const ox = cx/W*2 - 1, oy = 1 - cy/H*2;               /* the loop is centred in the section's container */
 
       const R = Math.max(230, Math.min(560, W*.36));
       const stretch = Math.max(1, Math.min(1.3, W/H));
@@ -128,7 +131,7 @@ export default function Petals() {
       const beat = clock / 5, which = Math.floor(beat) % LOBES, burst = still ? 0 : Math.sin(Math.PI * clamp01((beat % 1) * 1.7)) ** 2;
       const turn = Math.PI/2 + (still ? 0 : clock*.035), cr = Math.cos(turn), sr = Math.sin(turn);
       const far = Math.hypot(W, H)*unit;                    /* beyond the edge of the screen */
-      const wx = (mx - qx)*unit, wy = (qy - my)*unit, reach = 120*unit;
+      const wx = (mx - cx)*unit, wy = (cy - my)*unit, reach = 120*unit;
 
       for (let i = 0; i < n; i++) {
         let f = ((i - phase) / n) % 1; if (f < 0) f += 1;

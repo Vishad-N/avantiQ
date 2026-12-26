@@ -1,0 +1,65 @@
+/* Phones: card groups swipe sideways, decoration and looping motion are dropped, long diagrams are trimmed. */
+@media (max-width:640px){
+  /* no scroll reveals or looping animation: less main-thread work, content is there at once */
+  *,*::before,*::after{animation:none!important}
+  .js .rv{opacity:1;transform:none;transition:none}
+  .sh,#field,.close canvas{display:none}
+  .sec{padding:56px 0 calc(56px + var(--lap))}
+  .sec.hero,.sec.page-hero{padding-top:100px}
+  .head{margin-bottom:24px}
+
+  /* swipe rows: the next card peeks in from the right */
+  .isles,.roles,.messages,.deck,.controls,.path,.rungs,.ctl,.dmap-lanes,.route5{display:flex;flex-direction:row;align-items:stretch;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:20px;margin-inline:-20px;padding:4px 20px 14px;max-width:none;scrollbar-width:none}
+  .isles>li,.roles>li,.messages>li,.deck>.slide,.controls>li,.path>li,.rungs>li,.dmap-lanes>li,.route5>li,.ctl ul>li{flex:0 0 84%;scroll-snap-align:start;min-width:0}
+  .roles>li,.messages>li,.controls>li,.rungs>li,.route5>li,.ctl ul>li{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:10px;margin:0;padding:18px;border:1.5px solid var(--line);border-radius:22px;background:var(--white);text-align:left}
+
+  .isles .stem{display:none}
+  .isles .ico{width:96px;height:96px}
+  .messages{margin-top:28px}
+
+  .deck>.slide{position:static;display:flex;flex-direction:column;flex-basis:86%;padding:22px;gap:18px;min-height:0;margin:0}
+  .deck figure,.deck .panel-ui{display:none}
+  .versus{gap:12px}
+  .versus .ico{width:84px;height:84px}
+
+  .path{margin-top:28px}
+  .path>li{flex-direction:column;align-items:center;gap:0}
+  .path li:not(:last-child)::before{display:none}
+  .path li>div{margin-top:14px;padding:26px 16px 18px}
+  .path li>div::before{left:50%;top:-7px;translate:-50% 0}
+  .path i{left:50%;top:0}
+
+  .rungs{grid-template-columns:none}
+  .climb .route{display:none}
+  .rung .stand{align-self:flex-start;width:104px;margin-bottom:24px}
+  .rung .say{padding:0}
+
+  .ctl ul{display:contents}
+  .ctl-mid{display:none}
+  .ctl .left li,.ctl .right li{display:flex;text-align:left}
+  .ctl .ctl-ico{order:0}
+
+  .dmap-lanes .wire{height:34px;display:grid;place-items:center}
+  .dmap-lanes>li{grid-template-rows:34px 1fr;align-items:stretch}
+  .dmap-lanes .wire::before{display:none}
+
+  .route5::before,.route5 .num{display:none}
+  .route5 li>div,.route5 li:nth-child(even)>div{text-align:left}
+  .route5>li{min-height:0}
+
+  /* the hero shows the applications and the four parts, without the large mark */
+  .hero .qbox,.hero .mods .logo,.hero .cap,.hero .app .agents{display:none}
+  .hero .mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .hero .mod small{display:none}
+
+  /* the workflow player tells the same steps as the tall node map */
+  .orch .map{display:none}
+  .orch .stage{position:static}
+
+  /* before and after: show one side at a time */
+  .merge.shared .plumb,.merge:not(.shared) .merge-top~.slab{display:none}
+
+  .arch-layer>div{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .arch-layer button{flex-direction:column;text-align:center;font-size:13px}
+  .arch-apps{display:none}
+}

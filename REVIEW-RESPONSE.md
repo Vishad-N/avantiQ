@@ -26,7 +26,7 @@
 
 ## Not done
 
-1. **Contact form delivery.** No endpoint was supplied. Set `DEMO_WEBHOOK_URL`. Until then visitors are told nothing was sent.
+1. **Contact form delivery.** No endpoint was supplied. Set it in `demo-config.php` (see README). Until then visitors are told nothing was sent.
 2. **Privacy and Terms.** Holding pages only; the legal text has to come from Soothsayer Analytics.
 3. **Screens for the starter generation, workflow execution and trace.** None were supplied. The Initializr and Core visuals are labeled "Illustrative".
 4. **LinkedIn link.** Removed until a URL is supplied.

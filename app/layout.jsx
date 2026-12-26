@@ -5,6 +5,8 @@ import Footer from '@/components/Footer';
 import './base.css';
 import './sections.css';
 import './screens.css';
+import './pages.css';
+import './mobile.css';
 
 const outfit = Outfit({ subsets: ['latin'], weight: ['600'], variable: '--font-outfit', display: 'swap' });
 const inter = Inter({ subsets: ['latin'], weight: ['400', '600'], variable: '--font-inter', display: 'swap' });

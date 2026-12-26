@@ -10,7 +10,8 @@ const STEPS = [
   { icon: 'server', name: 'Deploy', text: 'Through your own pipeline, with each application released independently.' },
   { icon: 'flag', name: 'Operate', text: 'Register, inspect runs and traces, and hand off to your operations team.' },
 ];
-const HEIGHTS = [18, 56, 96, 138, 184];
+/* the first step is tall enough to hold its number */
+const HEIGHTS = [44, 78, 114, 150, 188];
 
 /* a gold cell climbs the five steps */
 export default function Staircase() {
@@ -33,13 +34,13 @@ export default function Staircase() {
       const horizontal = matchMedia('(min-width: 981px)').matches;
       const pts = steps.map(s => {
         const b = place(s.querySelector('.stand'));
-        return horizontal ? { x: b.x + b.w/2, y: b.y - 4 } : { x: 12, y: b.y + b.h/2 };
+        return horizontal ? { x: b.x + b.w/2, y: b.y - 24 } : { x: 12, y: b.y + b.h/2 };
       });
       let d = `M${pts[0].x} ${pts[0].y}`;
       stops = [0];
       for (let i = 1; i < pts.length; i++) {
         const a = pts[i-1], b = pts[i];
-        d += horizontal ? ` Q${(a.x + b.x)/2} ${Math.min(a.y, b.y) - 46} ${b.x} ${b.y}` : ` L${b.x} ${b.y}`;
+        d += horizontal ? ` Q${(a.x + b.x)/2} ${Math.min(a.y, b.y) - 36} ${b.x} ${b.y}` : ` L${b.x} ${b.y}`;
         base.setAttribute('d', d); stops.push(base.getTotalLength());
       }
       done.setAttribute('d', d);

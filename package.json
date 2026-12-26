@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start"
+    "build": "next build && node scripts/postbuild.mjs",
+    "start": "php -S localhost:3000 -t out"
   },
   "dependencies": {
     "next": "^16.5.3",

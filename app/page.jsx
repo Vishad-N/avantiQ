@@ -30,7 +30,7 @@ const GOVERN = [
   ['shield', 'Guardrails and decisions', 'Configured checks run around model and tool activity. People approve where the application requires it.'],
   ['chart', 'Visibility', 'Runs, status, health, usage and available cost for registered applications, in one place.'],
 ];
-const START = [['Select', 'One business problem and its users.'], ['Map', 'The data, permissions, policies and human decisions involved.'], ['Demonstrate', 'A working application, with its traces and analytics.'], ['Enable', 'Developer training, adoption and readiness checks.'], ['Qualify', 'Accuracy, security, load and support, before production rollout.']];
+const START = [['Select', 'One business problem and its users.', 'lens'], ['Map', 'The data, permissions, policies and human decisions involved.', 'puzzle'], ['Demonstrate', 'A working application, with its traces and analytics.', 'screen'], ['Enable', 'Developer training, adoption and readiness checks.', 'person'], ['Qualify', 'Accuracy, security, load and support, before production rollout.', 'shield']];
 
 const Chain = ({ items }) => <ol className="chain">{items.map(i => <li key={i}>{i}</li>)}</ol>;
 
@@ -224,7 +224,7 @@ export default function Home() {
             <DemoButton className="btn btn-w" />
             <DemoButton className="btn btn-ghost" area="First workflow discussion">Discuss a first workflow</DemoButton>
           </div>
-          <ol className="path">{START.map(([n, t], i) => <li key={n} className="rv" style={{ '--i': i }}><b>{n}</b>{t}</li>)}</ol>
+          <ol className="path">{START.map(([n, t, icon], i) => <li key={n} className="rv" style={{ '--i': i }}><Icon name={icon} /><div><i aria-hidden="true">{i + 1}</i><b>{n}</b>{t}</div></li>)}</ol>
         </div>
       </section>
     </>

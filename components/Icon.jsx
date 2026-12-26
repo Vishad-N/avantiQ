@@ -24,7 +24,11 @@ const G = {
   stack:[[rr(10,10,80,22,8)],[rr(18,39,64,22,8)],[rr(26,68,48,22,8)]],
 };
 
-export default function Icon({ name, dark = false, bare = false, className = 'ico' }) {
+/* measured optical corrections for centered glyphs, in viewBox units */
+const NUDGE = { lens:[3,6], chat:[0,-3.5], puzzle:[0,3.4], flag:[.5,-2.3], person:[2,0] };
+
+/* centered: frames the extruded glyph itself, for bare icons that sit inside their own box */
+export default function Icon({ name, dark = false, bare = false, centered = false, className = 'ico' }) {
   const id = 'ic' + useId().replace(/[^a-zA-Z0-9]/g, '');
   const iso = dy => `matrix(.66 .33 -.66 .33 80 ${dy})`;
   const up = z => `matrix(.96 .13 0 .96 ${32 + z*.8} ${8 - z*.6})`;
@@ -37,7 +41,7 @@ export default function Icon({ name, dark = false, bare = false, className = 'ic
   const depth = [14,12.5,11,9.5,8,6.5,5,3.5,2,.5];
   return (
     <span className={className} aria-hidden="true">
-      <svg viewBox="4 0 156 156" width="100%" height="100%" focusable="false">
+      <svg viewBox={centered ? `${7.6 + (NUDGE[name]?.[0] ?? 0)} ${-21.6 + (NUDGE[name]?.[1] ?? 0)} 156 156` : '4 0 156 156'} width="100%" height="100%" focusable="false">
         <defs>
           <linearGradient id={id} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor={C.goldLite}/><stop offset=".55" stopColor={C.gold}/><stop offset="1" stopColor={C.goldDeep}/></linearGradient>
           <radialGradient id={id+'s'}><stop offset="0" stopColor={C.night} stopOpacity=".3"/><stop offset="1" stopColor={C.night} stopOpacity="0"/></radialGradient>

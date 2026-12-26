@@ -136,7 +136,7 @@ export default function Orchestration() {
           {NODES.map(n => (
             <li key={n.id} data-node={n.id} className={`n-${n.id}` + (n.agent ? ' agent' : '') + (step === n.step ? ' on' : step > n.step ? ' past' : '') + (n.id === 'human' && !needs ? ' off' : '')}>
               <button type="button" onClick={() => { setPlaying(false); go(n.id === 'human' && !needs ? 4 : n.step); }} aria-current={step === n.step ? 'step' : undefined}>
-                <span className="orb"><Icon name={n.icon} bare className="pod" /></span>
+                <span className="orb"><Icon name={n.icon} bare centered className="pod" /></span>
                 <b>{n.name}</b>
                 {n.id === 'human' && !needs && <small>Not required</small>}
               </button>
@@ -144,15 +144,15 @@ export default function Orchestration() {
           ))}
         </ol>
         <div className="support" data-node="support">
-          <span className="chip"><Icon name="book" bare className="pod" />Reviewed knowledge</span>
-          <span className="chip"><Icon name="key" bare className="pod" />Authorized tools</span>
+          <span className="chip"><Icon name="book" bare centered className="pod" />Reviewed knowledge</span>
+          <span className="chip"><Icon name="key" bare centered className="pod" />Authorized tools</span>
           <p>Agents retrieve relevant guidance and use approved system connections, inside configured guardrails and access rules.</p>
         </div>
       </div>
       <div className="stage">
         <div className="scene" key={step}>
           <div className="scene-copy">
-            <Icon name={SCENES[step].icon} bare className="pod" />
+            <Icon name={SCENES[step].icon} bare centered className="pod" />
             <p className="count">Step {step + 1} of {STEPS.length}</p>
             <h3>{SCENES[step].title}</h3>
             <p>{SCENES[step].text}</p>

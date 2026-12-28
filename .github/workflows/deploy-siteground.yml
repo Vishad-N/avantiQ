@@ -1,0 +1,55 @@
+# Builds the static site and copies it to SiteGround on every push to `production`.
+# Secrets (repo Settings > Secrets and variables > Actions): SG_HOST, SG_USER, SG_SSH_KEY.
+# Optional variables: SG_PATH (default www/avantiq.ai/public_html), GA_ID.
+name: Deploy to SiteGround
+
+on:
+  push:
+    branches: [production]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: siteground
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/production'
+    runs-on: ubuntu-latest
+    env:
+      SG_HOST: ${{ secrets.SG_HOST }}
+      SG_USER: ${{ secrets.SG_USER }}
+      SG_SSH_KEY: ${{ secrets.SG_SSH_KEY }}
+      SG_PATH: ${{ vars.SG_PATH || 'www/avantiq.ai/public_html' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_GA_ID: ${{ vars.GA_ID }}
+
+      - name: Copy to SiteGround
+        run: |
+          if [ -z "$SG_HOST" ] || [ -z "$SG_USER" ] || [ -z "$SG_SSH_KEY" ]; then
+            echo "::warning::Built, but not deployed: add the SG_HOST, SG_USER and SG_SSH_KEY secrets."
+            exit 0
+          fi
+          install -m 700 -d ~/.ssh
+          (umask 077; printf '%s\n' "$SG_SSH_KEY" | tr -d '\r' > ~/.ssh/deploy)
+          ssh-keyscan -p 18765 "$SG_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          SSH="ssh -i $HOME/.ssh/deploy -p 18765"
+
+          # keep the three latest copies of what was live, outside the web folder
+          $SSH "$SG_USER@$SG_HOST" "set -e; test -d '$SG_PATH'; mkdir -p site-backups
+            tar czf site-backups/public_html-\$(date +%Y%m%d-%H%M%S).tgz -C '$SG_PATH' .
+            ls -t site-backups/public_html-*.tgz | tail -n +4 | xargs -r rm --"
+
+          # no --delete: files that are on the server but not in the build are left alone
+          rsync -az -e "$SSH" out/ "$SG_USER@$SG_HOST:$SG_PATH/"

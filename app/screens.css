@@ -63,8 +63,6 @@
 /* tour */
 .spot{position:absolute;border-radius:6px;outline:3px solid var(--gold);outline-offset:3px;box-shadow:0 0 0 2000px rgba(20,48,41,.34);pointer-events:none;animation:soft .3s var(--ease)}
 .frame-bar .tag{white-space:nowrap}.frame-bar .tag i{font-style:normal}
-.full-shot .original{position:absolute;left:10px;top:10px;min-height:40px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--tint);color:var(--green);font:600 14px var(--body);cursor:pointer;transition:transform .16s var(--ease)}
-.full-shot .original:active{transform:scale(.97)}
 
 .full-shot>div{container-type:inline-size}
 

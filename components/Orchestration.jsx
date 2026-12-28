@@ -31,25 +31,50 @@ const SCENES = [
   { icon: 'person', title: NODES[6].name, text: NODES[6].text },
   { icon: 'flag', title: NODES[7].name, text: NODES[7].text },
 ];
+
+/* Business scenarios a visitor can choose. Illustrative: names and figures are hypothetical.
+   `yes` applies when the case needs approval, `no` when it does not. */
+const SCENARIOS = {
+  invoice: {
+    label: 'Invoice processing',
+    task: 'Process invoice INV-0001', context: 'Sample supplier, purchase order PO-0001',
+    agents: [['Document agent', 'Extracting the invoice fields'], ['Matching agent', 'Checking the order and receipt records'], ['Exception agent', 'Combines both into a recommendation']],
+    yes: { findings: ['Billed: 100 units', 'Received: 90 units'], recommendation: 'Hold 10 units for review', outcome: 'Approved for 90 units. No posting or payment.' },
+    no: { findings: ['Billed: 100 units', 'Received: 100 units'], recommendation: 'Quantities match', outcome: 'Match recorded with its evidence. No posting or payment.' },
+    checks: ['Vendor and purchase order', 'Quantity and total', 'Duplicate invoice'],
+  },
+  disruption: {
+    label: 'Manufacturing disruption',
+    task: 'Investigate a stopped line', context: 'A component for Line 2 is late',
+    agents: [['Operations agent', 'Gathering orders and line status'], ['Supply agent', 'Checking stock and site constraints'], ['Response agent', 'Compares the response options']],
+    yes: { findings: ['Line 2 is waiting', 'Site B holds stock'], recommendation: 'Propose a transfer from Site B', outcome: 'Transfer option chosen by the plant team and recorded.' },
+    no: { findings: ['Line 2 is on schedule', 'Delivery due before need'], recommendation: 'No action needed', outcome: 'Finding recorded. No action proposed.' },
+    checks: ['Required evidence', 'Plant and site boundaries', 'Stock and date rules'],
+  },
+};
+
+function Artifact({ step, needs, approved, approve, scene }) {
+  const [a, b, c] = scene.agents, result = needs ? scene.yes : scene.no;
+  if (step === 0) return <Items className="ticket" list={[['Task', scene.task], ['Business context', scene.context]]} />;
+  if (step === 1) return <Items className="ticket" list={[[a[0], 'Starts now'], [b[0], 'Starts now'], [c[0], 'Waits for both']]} />;
+  if (step === 2) return <Items className="lanes" list={[a, b]} />;
+  if (step === 3) return <div className="merge-art"><Items className="findings" list={result.findings.map(f => [f])} /><i aria-hidden="true" /><p>{result.recommendation}</p></div>;
+  if (step === 4) return <Items className="checks" list={scene.checks.map(x => [x])} />;
+  if (step === 5) return approved
+    ? <p className="stamp">Approved by an authorized person</p>
+    : <div className="decide"><p>This case waits here until a person decides.</p><button type="button" className="approve" onClick={approve}>Approve</button></div>;
+  return <Items className="trace" list={[['Request', scene.task], ['Findings', result.findings.join('; ')], ['Recommendation', result.recommendation], ['Checks', needs ? 'Sent to a person for approval' : 'Passed'], [needs ? 'Human approval' : 'No approval needed'], ['Outcome', result.outcome]]} />;
+}
 const Items = ({ className, list }) => (
   <ul className={className}>{list.map(([a, b], i) => <li key={a} style={{ '--n': i }}><b>{a}</b>{b && <span>{b}</span>}</li>)}</ul>
 );
 
-function Artifact({ step, needs, approved, approve }) {
-  if (step === 0) return <Items className="ticket" list={[['Task', 'What needs to be done'], ['Business context', 'What the application knows about it']]} />;
-  if (step === 1) return <Items className="ticket" list={[['Evidence agent', 'Starts now'], ['Records agent', 'Starts now'], ['Recommendation agent', 'Waits for both']]} />;
-  if (step === 2) return <Items className="lanes" list={[['Evidence agent', 'Gathering the supporting evidence'], ['Records agent', 'Analyzing the relevant records']]} />;
-  if (step === 3) return <div className="merge-art"><Items className="findings" list={[['Evidence findings'], ['Record findings']]} /><i aria-hidden="true" /><p>One recommendation</p></div>;
-  if (step === 4) return <Items className="checks" list={[['Required evidence'], ['Calculations'], ['Application rules']]} />;
-  if (step === 5) return approved
-    ? <p className="stamp">Approved by an authorized person</p>
-    : <div className="decide"><p>This case waits here until a person decides.</p><button type="button" className="approve" onClick={approve}>Approve</button></div>;
-  return <Items className="trace" list={[['Request'], ['Plan'], ['Findings'], ['Recommendation'], ['Checks'], [needs ? 'Human approval' : 'No approval needed'], ['Result']]} />;
-}
-
 export default function Orchestration() {
   const [step, setStep] = useState(0);
   const [needs, setNeeds] = useState(true);
+  const [pick, setPick] = useState('invoice');
+  const scene = SCENARIOS[pick];
+  const agentName = { evidence: scene.agents[0][0], records: scene.agents[1][0], recommend: scene.agents[2][0] };
   const [approved, setApproved] = useState(false);
   const [playing, setPlaying] = useState(true);
   const [seen, setSeen] = useState(false);
@@ -121,6 +146,9 @@ export default function Orchestration() {
     <figure className="orch rv" aria-label="Illustrative workflow: a business request goes to a coordinator, which directs specialist agents that use reviewed knowledge and authorized tools. Their findings merge, pass business rules and validation, go to a person when approval is required, and return a traceable result.">
       <div className="orch-top">
         <span className="tag gold">Illustrative workflow</span>
+        <div className="scenarios" role="group" aria-label="Choose a business scenario">
+          {Object.entries(SCENARIOS).map(([id, s]) => <button type="button" key={id} aria-pressed={pick === id} onClick={() => { setPick(id); go(0); }}>{s.label}</button>)}
+        </div>
         <label className="check"><input type="checkbox" checked={needs} onChange={e => { setNeeds(e.target.checked); go(0); }} /> This case needs approval</label>
       </div>
       <div className={'map' + (motion ? '' : ' still')} ref={map}>
@@ -137,7 +165,7 @@ export default function Orchestration() {
             <li key={n.id} data-node={n.id} className={`n-${n.id}` + (n.agent ? ' agent' : '') + (step === n.step ? ' on' : step > n.step ? ' past' : '') + (n.id === 'human' && !needs ? ' off' : '')}>
               <button type="button" onClick={() => { setPlaying(false); go(n.id === 'human' && !needs ? 4 : n.step); }} aria-current={step === n.step ? 'step' : undefined}>
                 <span className="orb"><Icon name={n.icon} bare centered className="pod" /></span>
-                <b>{n.name}</b>
+                <b>{agentName[n.id] ?? n.name}</b>
                 {n.id === 'human' && !needs && <small>Not required</small>}
               </button>
             </li>
@@ -150,14 +178,14 @@ export default function Orchestration() {
         </div>
       </div>
       <div className="stage">
-        <div className="scene" key={step}>
+        <div className="scene" key={pick + step}>
           <div className="scene-copy">
             <Icon name={SCENES[step].icon} bare centered className="pod" />
             <p className="count">Step {step + 1} of {STEPS.length}</p>
             <h3>{SCENES[step].title}</h3>
             <p>{SCENES[step].text}</p>
           </div>
-          <div className="art"><Artifact step={step} needs={needs} approved={approved} approve={() => setApproved(true)} /></div>
+          <div className="art"><Artifact step={step} needs={needs} approved={approved} approve={() => setApproved(true)} scene={scene} /></div>
         </div>
         <div className="player">
           <button type="button" className="play" onClick={() => setPlaying(!run)} disabled={!motion} aria-label={run ? 'Pause workflow' : 'Play workflow'}>

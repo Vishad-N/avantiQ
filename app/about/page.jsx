@@ -1,6 +1,8 @@
 import { Block, PageHead } from '@/components/Page';
 import { TrioArt } from '@/components/viz/Heroes';
 import { Principles, Since, WorkPath } from '@/components/viz/About';
+import Engagement from '@/components/Engagement';
+import Soothsayer from '@/components/Soothsayer';
 
 export const metadata = { title: 'About', description: 'AvantiQ is Soothsayer Analytics’ platform for building AI agent applications around business processes.' };
 
@@ -15,12 +17,14 @@ const PRINCIPLES = [
 export default function About() {
   return (
     <>
-      <PageHead eyebrow="About AvantiQ" title="Build AI applications around the way your business works." lead="AvantiQ is Soothsayer Analytics’ platform for building AI agent applications around business processes. It combines reusable foundations, reviewed business knowledge and operational visibility, so your teams can focus on the application the business needs." cta="Book a walkthrough" art={<TrioArt />} />
+      <PageHead eyebrow="About AvantiQ" title="Build AI applications around the way your business works." lead="AvantiQ is Soothsayer Analytics’ platform for building AI agent applications around business processes. It combines reusable foundations, reviewed business knowledge and operational visibility, so your teams can focus on the application the business needs." cta="Request a Demo" art={<TrioArt />} />
       <Block white title="Five principles behind every application.">
         <Principles principles={PRINCIPLES} />
       </Block>
       <Block title="How we work with you" lead="Tell us about the workflow, its inputs, the systems involved and the decisions people need to make. We build the first application with your team, then your team builds the next.">
         <WorkPath />
+        <div className="head app-head"><h3>Ways to work together</h3></div>
+        <Engagement />
       </Block>
       <Block white>
         <div className="since-row">
@@ -30,6 +34,7 @@ export default function About() {
           </div>
           <Since />
         </div>
+        <Soothsayer />
       </Block>
     </>
   );

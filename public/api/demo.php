@@ -21,7 +21,7 @@ foreach (['name', 'email', 'company', 'role', 'area', 'description', 'page'] as 
     $max = $key === 'description' ? 1000 : 300;
     $data[$key] = preg_match('/^.{0,' . $max . '}/us', $value, $m) ? $m[0] : '';
 }
-foreach (['name', 'email', 'company', 'role', 'area'] as $key) {
+foreach (['name', 'email', 'company'] as $key) {
     if ($data[$key] === '') fail('Please complete the required fields.', 400);
 }
 if (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) fail('Please enter a valid work email address.', 400);

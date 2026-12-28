@@ -115,7 +115,7 @@ function DomainStudio() {
           head={['DOCUMENT', 'SCOPE', 'STATUS', 'VERSION', 'CREATED', 'REVIEW']}
           rows={DOCS.map(([name, file, time]) => [
             <><b>{name}</b><br /><em>{file}</em></>, 'Global', <span className="ux-pill">Published</span>, 'v1',
-            <>11/25/2026, {time} PM<br /><em>local-admin</em></>, <span className="ux-btn-in">Preview</span>,
+            <>11/25/2026, {time} PM<br /><em>admin</em></>, <span className="ux-btn-in">Preview</span>,
           ])} />
         <T x={14} y={378} className="ux-muted s">1-7 of 7</T>
       </Box>
@@ -298,7 +298,7 @@ const APIS = [
   ['Accounts Receivable AI Workflow', 'ar-ai-workflow', 'azure-dev', 1, '200', '5 ms', LATER, LATER],
   ['Customer Support Assistant', 'customer-support-as…', 'azure-dev', 1, '200', '34 ms', SEEN, SEEN],
   ['Dealership Finance Intelligence Assistant', 'dealership-finance-in…', 'azure-dev', 1, '200', '57 ms', SEEN, SEEN],
-  ['EIB Event Service', 'eib-event-service', 'azure-dev', 1, '200', '79 ms', SEEN, SEEN],
+  ['Event Service', 'event-service', 'azure-dev', 1, '200', '79 ms', SEEN, SEEN],
   ['Enterprise Finance AI Workbench', 'enterprise-finance-ai…', 'azure-dev', 0, '—', '15 ms', SEEN, STALE],
   ['Financial Research Assistant', 'financial-research-as…', 'azure-dev', 1, '—', '—', LATER, LATER],
   ['Multi-Site Production Disruption Command Center', 'production-disruption…', 'azure-dev', 0, '—', '49 ms', SEEN, STALE],
@@ -306,9 +306,9 @@ const APIS = [
 ];
 const HISTORY = [
   ['financial-research-assistant', 'azure-dev', 1, LATER, '—', '—'], ['ar-ai-workflow', 'azure-dev', 1, LATER, '200', '5 ms'], ['ar-ai-workflow', 'azure-dev', 1, SEEN, '200', '85 ms'],
-  ['eib-event-service', 'azure-dev', 1, SEEN, '200', '79 ms'], ['ap-ai-workflow', 'development', 1, SEEN, '200', '70 ms'], ['dealership-finance-intelligence-assistant', 'azure-dev', 1, SEEN, '200', '57 ms'],
+  ['event-service', 'azure-dev', 1, SEEN, '200', '79 ms'], ['ap-ai-workflow', 'development', 1, SEEN, '200', '70 ms'], ['dealership-finance-intelligence-assistant', 'azure-dev', 1, SEEN, '200', '57 ms'],
   ['production-disruption-command-center', 'azure-dev', 0, SEEN, '—', '49 ms'], ['red-flag-detection-assistant', 'azure-dev', 0, SEEN, '—', '41 ms'], ['customer-support-assistant', 'azure-dev', 1, SEEN, '200', '34 ms'],
-  ['financial-research-assistant', 'azure-dev', 1, SEEN, '200', '24 ms'], ['enterprise-finance-ai-workbench', 'azure-dev', 0, SEEN, '—', '15 ms'], ['eib-event-service', 'azure-dev', 1, SEEN, '—', '—'],
+  ['financial-research-assistant', 'azure-dev', 1, SEEN, '200', '24 ms'], ['enterprise-finance-ai-workbench', 'azure-dev', 0, SEEN, '—', '15 ms'], ['event-service', 'azure-dev', 1, SEEN, '—', '—'],
 ];
 const health = ok => <span className={`ux-health${ok ? '' : ' bad'}`}>{ok ? 'Healthy' : 'Unreachable'}</span>;
 
@@ -353,7 +353,7 @@ const VIEWS = { 'domain-studio': DomainStudio, 'tools-library': ToolsLibrary, da
 export default function Screen({ id, k }) {
   const View = VIEWS[id];
   return (
-    <div className="ux-fit" style={{ width: SCREEN_W * k, height: SCREEN_H * k }} aria-hidden="true" inert="">
+    <div className="ux-fit" style={{ width: SCREEN_W * k, height: SCREEN_H * k }} aria-hidden="true" inert>
       <div style={{ transform: `scale(${k})` }}><View /></div>
     </div>
   );

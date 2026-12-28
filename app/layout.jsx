@@ -1,4 +1,5 @@
 import { Inter, Outfit } from 'next/font/google';
+import Script from 'next/script';
 import { DemoProvider } from '@/components/Demo';
 import { Effects, Nav } from '@/components/Chrome';
 import Footer from '@/components/Footer';
@@ -12,13 +13,18 @@ const outfit = Outfit({ subsets: ['latin'], weight: ['600'], variable: '--font-o
 const inter = Inter({ subsets: ['latin'], weight: ['400', '600'], variable: '--font-inter', display: 'swap' });
 
 export const metadata = {
-  title: { default: 'AvantiQ | Build, govern and operate multi-agent AI systems', template: '%s | AvantiQ' },
-  description: 'AvantiQ is the reusable foundation your developers use to build, govern and operate business applications powered by multiple AI agents.',
+  title: { default: 'AvantiQ | Enterprise Agentic AI Platform', template: '%s | AvantiQ' },
+  description: 'Accelerate AI adoption with a reusable multi-agent platform that brings together your business knowledge, enterprise systems, intelligent workflows and governance.',
+  /* the Vercel preview is staging: keep it out of search results. The SiteGround build is indexable. */
+  robots: process.env.VERCEL ? { index: false, follow: false } : undefined,
 };
 export const viewport = { themeColor: '#28574F' };
 
 /* runs before paint so reveal and the saved motion choice do not flash */
 const boot = "document.documentElement.classList.add('js');try{if(localStorage.getItem('aq-motion')==='off')document.documentElement.dataset.motion='off'}catch(e){}";
+
+/* Google Analytics 4. Off until the build is given an ID: NEXT_PUBLIC_GA_ID=G-XXXXXXXXXX */
+const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
 export default function RootLayout({ children }) {
   return (
@@ -32,6 +38,10 @@ export default function RootLayout({ children }) {
           <main id="main">{children}</main>
           <Footer />
         </DemoProvider>
+        {gaId && <>
+          <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" />
+          <Script id="ga" strategy="afterInteractive">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${gaId}')`}</Script>
+        </>}
       </body>
     </html>
   );

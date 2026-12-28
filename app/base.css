@@ -216,8 +216,10 @@ main>.sec+.sec::after,footer::after{content:"";position:absolute;z-index:2;top:0
 main>.sec.band::before,footer::before{background:var(--paper);box-shadow:-17px 0 0 -2px var(--glass-line),19px 0 0 1px var(--gold)}
 
 /* reveal: only hides once scripting is on */
-.js .rv{opacity:0;transform:translateY(30px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--i,0) * 90ms)}
-.js .rv[data-in]{opacity:1;transform:none}
+/* an animation, not a transition, so each card keeps its own hover transitions once it is in */
+.js .rv{opacity:0}
+.js .rv[data-in]{opacity:1;animation:reveal .5s var(--ease) backwards;animation-delay:calc(min(var(--i,0),5) * 60ms)}
+@keyframes reveal{from{opacity:0;translate:0 18px}}
 
 @media (max-width:1100px){
   .links{position:absolute;top:calc(100% + 8px);left:10px;right:10px;flex-direction:column;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:var(--shadow);display:none}
@@ -263,5 +265,5 @@ main>.sec.band::before,footer::before{background:var(--paper);box-shadow:-17px 0
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .js .rv{opacity:1;transform:none}
+  .js .rv{opacity:1}
 }

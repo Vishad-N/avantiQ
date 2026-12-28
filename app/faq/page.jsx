@@ -4,7 +4,7 @@ export const metadata = { title: 'FAQ', description: 'Common questions about Ava
 
 const GROUPS = [
   ['Getting started', [
-    ['What does AvantiQ do?', 'It is the foundation your developers use to build, govern and operate business applications powered by multiple AI agents, with your knowledge, your approval rules and one view of registered applications and their cost.'],
+    ['What does AvantiQ do?', 'AvantiQ is an enterprise agentic AI platform: a reusable multi-agent foundation for building, governing and scaling business applications, with your knowledge, your approval rules and one view of registered applications and their cost.'],
     ['Is AvantiQ limited to finance and manufacturing?', 'No. A general starting point works for any process. Finance and manufacturing expertise can be added when it fits.'],
     ['Is this a no-code platform?', 'No. AvantiQ gives your developers a validated starting point and reusable building blocks. They build and test each application.'],
     ['How do we get started?', 'With one valuable workflow. We select it with you, map the data and decisions involved, demonstrate a working application, enable your team and qualify it for production together.'],
@@ -15,6 +15,15 @@ const GROUPS = [
     ['Does Admin hold our business data?', 'No. Admin holds operational information and approved links. Business results stay with each application.'],
     ['Can we choose our model provider?', 'Yes, from the supported providers: Azure OpenAI, OpenAI, OpenRouter and Ollama. Your approved configuration decides which models and fallbacks are used.'],
     ['Are integrations available automatically?', 'No. Supported connections need configuration, and application-specific connectors need implementation, permissions and qualification.'],
+  ]],
+  ['Licensing, deployment and support', [
+    ['How is AvantiQ licensed?', 'Licensing terms are agreed for each engagement. Ask us for the terms that would apply to you before you commit.'],
+    ['Where can AvantiQ be deployed?', 'The documented patterns use Docker and Azure Kubernetes Service. If you need another hosting arrangement or have data residency requirements, raise them early so they can be confirmed for your environment.'],
+    ['What do implementation and training involve?', 'We start with one valuable workflow and build the first application with your team. Developer enablement includes two working sessions and a hands-on lab.'],
+    ['What ongoing support is available?', 'AvantiQ is built and supported by Soothsayer Analytics. The scope of support is agreed for each engagement.'],
+    ['What do we own?', 'Your applications’ code, interface, business logic, data and release cycles stay under your control, subject to licensing terms. AvantiQ supplies the reusable foundation.'],
+    ['Can we keep our existing AI investments?', 'You can use the supported model providers (Azure OpenAI, OpenAI, OpenRouter and Ollama), choose native or LangGraph workflows, and add tools that call your APIs. Fit with a specific existing system is assessed before implementation.'],
+    ['What happens to our applications if the platform license ends?', 'This depends on the license terms for your engagement. Ask us to set out what applies to running and changing your applications before you commit.'],
   ]],
   ['Cost and visibility', [
     ['Can we see token usage and cost?', 'Yes, for applications set up to report it. Cost is labeled as provider-reported, estimated or unavailable. It does not replace provider billing.'],

@@ -21,7 +21,7 @@ const TOUR = [
   { id: 'dashboard', tab: 'Inspect runs', screen: 'Admin Dashboard',
     alt: 'Admin Dashboard screen with use case, workflow run, cost and token totals, a monthly chart and a list of recent workflow runs.',
     beats: [
-      { r: [197, 46, 700, 128], title: 'One operational view', text: 'Use cases, workflow runs, success rate, tokens and estimated cost for registered applications.' },
+      { r: [197, 46, 700, 128], title: 'One operational view', text: 'Use cases, runs, tokens and estimated cost. Run success means a run completed, not that its answer was accurate.' },
       { r: [197, 549, 1100, 320], title: 'Every run, with its identifier', text: 'Recent runs show status, use case, workflow, start time, cost and tokens.' },
     ] },
   { id: 'analytics', tab: 'Track usage', screen: 'Analytics',
@@ -40,14 +40,16 @@ const TOUR = [
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
 export default function Walkthrough() {
-  const [at, setAt] = useState([0, -1]); // [screen, beat]; beat -1 is the whole screen
+  const [at, setAt] = useState([0, 0]); // [screen, beat]; opens zoomed so text is readable, beat -1 is the whole screen
   const [playing, setPlaying] = useState(false);
   const full = useRef(null);
   const frame = useRef(null);
   const big = useRef(null);
   const [box, setBox] = useState([1100, 1100 * H / W]);
   const [bigW, setBigW] = useState(0);
-  const [original, setOriginal] = useState(false);
+  /* a redrawn screen is thousands of elements: build it only when it is about to be seen */
+  const [near, setNear] = useState(false);
+  const [isFull, setFull] = useState(false);
   const motion = useMotion();
   const [si, bi] = at;
   const shot = TOUR[si];
@@ -69,7 +71,9 @@ export default function Walkthrough() {
       else if (c.width) setBigW(c.width);
     }));
     ro.observe(frame.current); ro.observe(big.current);
-    return () => ro.disconnect();
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); io.disconnect(); } }, { rootMargin: '600px 0px' });
+    io.observe(frame.current);
+    return () => { ro.disconnect(); io.disconnect(); };
   }, []);
 
   /* k fills the frame; z zooms to the note's area; on a square phone frame the screen pans sideways */
@@ -80,23 +84,23 @@ export default function Walkthrough() {
   const cx = r ? r[0] + r[2] / 2 : W / 2, cy = r ? r[1] + r[3] / 2 : H / 2;
   const tx = clamp(fw / 2 - cx * k * z, fw - W * k * z, 0);
   const ty = clamp(fh / 2 - cy * k * z, fh - H * k * z, 0);
-  const openFull = () => { setPlaying(false); setOriginal(false); full.current.showModal(); };
+  const openFull = () => { setPlaying(false); setFull(true); full.current.showModal(); };
   const user = fn => () => { setPlaying(false); fn(); };
 
   return (
     <div className="tour rv">
       <div className="tour-tabs" role="group" aria-label="Choose a screen">
         {TOUR.map((t, i) => (
-          <button type="button" key={t.id} aria-pressed={i === si} onClick={user(() => setAt([i, -1]))}><b>{t.tab}</b><small>{t.screen}</small></button>
+          <button type="button" key={t.id} aria-pressed={i === si} onClick={user(() => setAt([i, 0]))}><b>{t.tab}</b><small>{t.screen}</small></button>
         ))}
       </div>
       <div className="viewer">
-        <div className="frame-bar"><span className="tag green">Real screen<i>, redrawn</i></span><span>{shot.screen}</span>
+        <div className="frame-bar"><span className="tag green">Real screen<i>, redrawn</i></span><span>{shot.screen} · demo figures</span>
           <button type="button" onClick={openFull}>View full screen</button>
         </div>
-        <div className="frame" ref={frame} role="img" aria-label={shot.alt}>
+        <div className="frame" ref={frame} role="group" aria-label={shot.alt}>
           <div className="pan" key={shot.id} style={{ width: W * k, height: H * k, transform: `translate(${tx}px, ${ty}px) scale(${z})` }}>
-            <Screen id={shot.id} k={k} />
+            {near && <Screen id={shot.id} k={k} />}
             {r && <span className="spot" key={bi} style={{ left: r[0] * k, top: r[1] * k, width: r[2] * k, height: r[3] * k, outlineWidth: 3 / z, outlineOffset: 3 / z }} />}
             {shot.beats.map((b, i) => (
               <button type="button" key={b.title} className="pin" aria-label={`Note ${i + 1}: ${b.title}`} aria-pressed={i === bi}
@@ -118,14 +122,11 @@ export default function Walkthrough() {
           </div>
         </div>
       </div>
-      <p className="foot-note">Screens redrawn from captures of an AvantiQ development environment so they stay sharp; open a full screen to compare with the original. Values are from that environment, not from a client, and costs shown are estimates.</p>
-      <dialog ref={full} className="full-shot" aria-label={`${shot.screen}, full screen`} onClick={e => { if (e.target === full.current) full.current.close(); }}>
+      <p className="foot-note">Screens redrawn from an AvantiQ development environment so they stay sharp, with internal file names and identifiers replaced. These are demo figures, not verified customer results, and costs shown are estimates.</p>
+      <dialog ref={full} className="full-shot" aria-label={`${shot.screen}, full screen`} onClose={() => setFull(false)} onClick={e => { if (e.target === full.current) full.current.close(); }}>
         <button type="button" className="x" aria-label="Close" onClick={() => full.current.close()}>×</button>
-        <button type="button" className="original" aria-pressed={original} onClick={() => setOriginal(!original)}>{original ? 'Show sharp view' : 'Show original capture'}</button>
         <div ref={big}>
-          {original
-            ? <img src={`/shots/${shot.id}.webp`} alt={shot.alt} loading="lazy" />
-            : <div role="img" aria-label={shot.alt}><Screen id={shot.id} k={Math.max(bigW, 900) / W} /></div>}
+          <div role="img" aria-label={shot.alt}>{isFull && <Screen id={shot.id} k={Math.max(bigW, 900) / W} />}</div>
         </div>
       </dialog>
     </div>

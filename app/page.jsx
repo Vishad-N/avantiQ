@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import Applications from '@/components/Applications';
+import Engagement from '@/components/Engagement';
+import InvoiceReview from '@/components/InvoiceReview';
 import { DemoButton } from '@/components/Demo';
 import Foundation from '@/components/Foundation';
 import HeroField from '@/components/HeroField';
@@ -9,20 +11,38 @@ import Orchestration from '@/components/Orchestration';
 import Petals from '@/components/Petals';
 import QCells from '@/components/QCells';
 import Shapes from '@/components/Shapes';
+import Soothsayer from '@/components/Soothsayer';
 import Staircase from '@/components/Staircase';
 import { KnowledgePanel, OperationsPanel } from '@/components/Panels';
 import Walkthrough from '@/components/Walkthrough';
 
 const MESSAGES = [
-  'Your developers build coordinated AI-agent applications.',
+  'Your teams build coordinated AI-agent applications.',
   'They reuse a common foundation instead of rebuilding platform essentials.',
   'You retain control of applications, knowledge, authorized access and operations.',
 ];
 const AUDIENCES = [
-  ['flag', 'Business leaders', 'Applications built around your processes, with review points where your people decide.'],
-  ['server', 'IT and technology leaders', 'One governed foundation, with access, model use and costs visible across registered applications.'],
-  ['code', 'Development teams', 'A consistent starting point, reusable building blocks and applications that stay in your own repositories.'],
+  ['server', 'Technology leaders', 'A common foundation for developing and scaling AI, maintaining governance and gaining operational visibility.'],
+  ['flag', 'Business leaders', 'Faster delivery of valuable AI-enabled workflows, lower manual effort and accountable business outcomes.'],
+  ['code', 'AI and engineering teams', 'Reusable execution services, validated starters, knowledge, tools and independent applications.'],
 ];
+const VALUE = [
+  ['bolt', 'Accelerate time to value', 'Focus engineering effort on business functionality rather than rebuilding foundational capabilities.'],
+  ['stack', 'Reduce duplicated effort', 'Reuse execution services, knowledge, tools and operational components.'],
+  ['shield', 'Govern AI at scale', 'Standardize controls and preserve human accountability wherever required.'],
+  ['chart', 'Gain investment visibility', 'Monitor registered application health, execution, usage and available consumption costs.'],
+  ['key', 'Retain ownership', 'Keep control of application code, business logic, data and release cycles, subject to licensing terms.'],
+  ['puzzle', 'Scale across functions', 'Extend from one valuable workflow to multiple departments on a common foundation.'],
+];
+/* [icon, typical isolated project, AvantiQ approach] */
+const VERSUS = [
+  ['stack', 'Repeated platform engineering', 'Reusable foundation and starters'],
+  ['book', 'Knowledge tied to one implementation', 'Reviewed and scoped domain knowledge'],
+  ['chart', 'Fragmented monitoring', 'One operational view of registered applications'],
+  ['shield', 'Separate controls and inconsistent implementation', 'Shared controls with application-specific rules'],
+  ['flag', 'Unique lifecycle per project', 'Independent releases using common interfaces'],
+];
+const FAILURE = [['A run fails', 'It is marked failed and counted apart from successful runs.'], ['Open its trace', 'The linked identifier leads from the run to its trace.'], ['Find the step', 'See where it stopped and the error category.'], ['Correct and test', 'The application team fixes and tests it in their own pipeline.']];
 const OWN = ['Code', 'Interface', 'Business rules', 'Data', 'Releases'];
 const GOVERN = [
   ['key', 'Authorized access', 'Sign-in and role checks protect actions. Each application enforces access to its own business records.'],
@@ -41,24 +61,36 @@ export default function Home() {
         <HeroField />
         <div className="wrap hero-grid">
           <div>
-            <p className="label">The multi-agent platform your developers build on</p>
-            <h1 id="h1">Build, govern and operate <span className="hl">multi-agent</span> AI systems.</h1>
-            <p className="lead">Give your development team one reusable foundation to build business applications powered by specialist AI agents, with your business knowledge, authorized systems and decision rules.</p>
-            <ul className="tri"><li>Shared platform capabilities.</li><li>Independent applications.</li><li>One operational view.</li></ul>
+            <p className="label">Enterprise Agentic AI Platform</p>
+            <h1 id="h1">Build, Govern and <span className="hl">Scale</span> Enterprise AI Applications.</h1>
+            <p className="lead">Accelerate AI adoption with a reusable multi-agent platform that brings together your business knowledge, enterprise systems, intelligent workflows and governance.</p>
+            <ul className="tri"><li>Build faster.</li><li>Retain ownership.</li><li>Scale with confidence.</li></ul>
             <div className="actions">
               <DemoButton />
-              <a className="btn btn-s" href="#see">See the platform in action</a>
+              <a className="btn btn-s" href="#see">See AvantiQ in Action</a>
             </div>
           </div>
           <HeroStage />
         </div>
       </section>
 
-      <section className="sec white" id="why" aria-labelledby="h-why">
+      <section className="sec white" id="value" aria-labelledby="h-value">
+        <div className="wrap">
+          <div className="head rv">
+            <p className="label">Business value</p>
+            <h2 id="h-value">From one valuable workflow to AI at scale.</h2>
+          </div>
+          <ul className="value">
+            {VALUE.map(([icon, name, text], i) => <li key={name} className="rv" style={{ '--i': i % 3 }}><Icon name={icon} /><h3>{name}</h3><p>{text}</p></li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section className="sec" id="why" aria-labelledby="h-why">
         <Shapes spec="drop,3%,14px,90,gold;ring,92%,62%,190,line;cell,95%,9%,64,tint;cells,-2%,70%,130,line" />
         <div className="wrap">
           <div className="sec-intro rv">
-            <h2 id="h-why">Why a shared foundation</h2>
+            <h2 id="h-why">Build the Next AI Application. Not the Next AI Stack.</h2>
             <p className="lead">A model can generate an answer. A business application must do more: use the right information, connect to authorized systems, follow your rules and show its work. Build the next application on the same foundation, not another isolated stack.</p>
           </div>
           <Foundation />
@@ -68,6 +100,30 @@ export default function Home() {
           <ul className="roles">
             {AUDIENCES.map(([icon, who, what], i) => <li key={who} className="rv" style={{ '--i': i }}><Icon name={icon} /><div><h3>{who}</h3><p>{what}</p></div></li>)}
           </ul>
+        </div>
+      </section>
+
+      <section className="sec white" id="different" aria-labelledby="h-diff">
+        <Shapes spec="ring,90%,-30px,200,line;drop,94%,22%,80,gold;cells,-5%,70%,150,line;cell,62%,8%,44,tint" />
+        <div className="wrap">
+          <div className="sec-intro rv">
+            <div>
+              <p className="label">Why AvantiQ?</p>
+              <h2 id="h-diff">More than <span className="hl">multiple AI agents.</span></h2>
+            </div>
+            <p className="lead">AvantiQ brings together application generation, reusable enterprise knowledge, agent execution and operational monitoring while allowing business applications to evolve independently.</p>
+          </div>
+          <div className="vs-head" aria-hidden="true"><b>Typical isolated projects</b><b>AvantiQ approach</b></div>
+          <ul className="vs">
+            {VERSUS.map(([icon, other, ours], i) => (
+              <li key={ours} className="rv" style={{ '--i': i }}>
+                <p className="vs-old"><span className="sr">Typical isolated projects: </span>{other}</p>
+                <span className="vs-go" aria-hidden="true">→</span>
+                <div className="vs-new on-dark"><Icon name={icon} bare centered /><p><span className="sr">AvantiQ approach: </span>{ours}</p></div>
+              </li>
+            ))}
+          </ul>
+          <p className="foot-note">This comparison describes positioning against isolated builds, not a validated feature comparison against named competitors.</p>
         </div>
       </section>
 
@@ -96,7 +152,7 @@ export default function Home() {
             <article className="slide" style={{ '--n': 0 }}>
               <div>
                 <p className="verb">Build</p><h3>AvantiQ Initializr</h3>
-                <p>Give your developers a consistent starting point. Start new applications from a reviewable project foundation, then define and extend agents, tools and workflows.</p>
+                <p>Validated starter projects and reusable components accelerate application development. Start new applications from a reviewable project foundation, then define and extend agents, tools and workflows.</p>
                 <Chain items={['Project configuration', 'Validation', 'Preview', 'Generated starter']} />
               </div>
               <figure className="mock" aria-label="Illustrative view of a generated starter: a configuration, a passed validation and a list of project files.">
@@ -108,7 +164,7 @@ export default function Home() {
             <article className="slide" style={{ '--n': 1 }}>
               <div>
                 <p className="verb">Govern knowledge</p><h3>Domain Studio</h3>
-                <p>Review and publish business knowledge and domain expertise for the applications authorized to use it. Applications can use shared knowledge, their own knowledge, or both.</p>
+                <p>Review, publish and scope enterprise knowledge for authorized applications. Applications can use shared knowledge, their own knowledge, or both.</p>
                 <Chain items={['Document upload', 'Extracted-text review', 'Publication', 'Scoped retrieval']} />
               </div>
               <KnowledgePanel />
@@ -116,7 +172,7 @@ export default function Home() {
             <article className="slide dark on-dark" style={{ '--n': 2 }}>
               <div>
                 <p className="verb">Run</p><h3>AvantiQ Core</h3>
-                <p>Coordinate agents, tools and business workflows using shared execution services, context and configured controls. Teams focus on business workflows, not plumbing.</p>
+                <p>Coordinate specialist agents, tools, workflows and configured controls, using shared execution services and context. Teams focus on business workflows, not plumbing.</p>
                 <Chain items={['Coordinator', 'Specialist agents', 'Tools and checks', 'Application-owned data']} />
               </div>
               <figure className="core" aria-label="Illustrative Core diagram: a coordinator directs three specialist agents, which use tools and checks and write to a data store the application owns.">
@@ -130,7 +186,7 @@ export default function Home() {
             <article className="slide" style={{ '--n': 3 }}>
               <div>
                 <p className="verb">Operate</p><h3>AvantiQ Admin</h3>
-                <p>Follow registered applications and workflow runs from one workspace, with visibility into status, health, usage and available cost data. Applications execute their workflows; Admin monitors and catalogs them.</p>
+                <p>Inspect registered applications, execution, health, model usage and available cost information from one workspace. Applications execute their workflows; Admin monitors and catalogs them.</p>
                 <Chain items={['Dashboard', 'Workflow run', 'Tools catalog', 'Usage and cost']} />
               </div>
               <OperationsPanel />
@@ -155,6 +211,16 @@ export default function Home() {
             <p className="lead">Take the short tour through actual AvantiQ screens.</p>
           </div>
           <Walkthrough />
+          <div className="fail rv">
+            <h3>When a run does not succeed</h3>
+            <p>Run success means a workflow completed, not that its answer was correct. Accuracy is tested and qualified separately for each application.</p>
+            <ol>{FAILURE.map(([name, text]) => <li key={name}><b>{name}</b><span>{text}</span></li>)}</ol>
+          </div>
+          <div className="head app-head rv">
+            <h3>The application your business users work in</h3>
+            <p className="lead">Admin is for your platform team. Reviewers work in an application like this invoice exception review.</p>
+          </div>
+          <InvoiceReview />
         </div>
       </section>
 
@@ -162,7 +228,7 @@ export default function Home() {
         <Shapes spec="drop,62%,6%,84,gold;cells,88%,8%,160,line;ring,-7%,62%,230,line" />
         <div className="wrap">
           <div className="head rv">
-            <p className="label">Business applications</p>
+            <p className="label">Solutions</p>
             <h2 id="h-apps">Independent applications on one reusable foundation.</h2>
             <p className="lead">Start with an example, or bring your own process.</p>
           </div>
@@ -176,7 +242,7 @@ export default function Home() {
           <div className="head rv">
             <p className="label">Ownership and governance</p>
             <h2 id="h-own">Your applications stay yours.</h2>
-            <p className="lead">Your team owns each application’s code, interface, business rules and data. AvantiQ supplies the reusable foundation and shared operational view.</p>
+            <p className="lead">Your team owns each application’s code, interface, business rules and data, subject to licensing terms. AvantiQ supplies the reusable foundation and shared operational view.</p>
           </div>
           <div className="rings rv">
             <div className="yours">
@@ -201,6 +267,27 @@ export default function Home() {
             <p className="lead">A practical path from starter project to tested application and operational handoff, supported by two working sessions and a hands-on lab where your developers build and trace an application of their own.</p>
           </div>
           <Staircase />
+        </div>
+      </section>
+
+      <section className="sec white" id="engage" aria-labelledby="h-engage">
+        <div className="wrap">
+          <div className="head rv">
+            <p className="label">How we can work together</p>
+            <h2 id="h-engage">Three ways to build on AvantiQ.</h2>
+          </div>
+          <Engagement />
+        </div>
+      </section>
+
+      <section className="sec" id="soothsayer" aria-labelledby="h-sa">
+        <div className="wrap">
+          <div className="head rv">
+            <p className="label">Built by Soothsayer Analytics</p>
+            <h2 id="h-sa">The experience behind AvantiQ.</h2>
+            <p className="lead">Soothsayer Analytics builds and supports AvantiQ, and has been working with enterprises on AI since 2014. <Link href="/about">About Soothsayer and AvantiQ</Link></p>
+          </div>
+          <Soothsayer />
         </div>
       </section>
 

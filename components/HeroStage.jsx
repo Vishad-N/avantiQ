@@ -6,9 +6,9 @@ import QCells from './QCells';
 import { useMotion } from '@/lib/motion';
 
 const APPS = [
-  { icon: 'invoice', tag: 'Finance', name: 'Finance AP' },
-  { icon: 'chart', tag: 'Finance', name: 'Finance Assistance' },
-  { icon: 'gear', tag: 'Manufacturing', name: 'Disruption Center', gold: true },
+  { icon: 'invoice', tag: 'Finance', name: 'Accounts Payable' },
+  { icon: 'chart', tag: 'Finance', name: 'Financial Intelligence' },
+  { icon: 'gear', tag: 'Manufacturing', name: 'Disruption Intelligence', gold: true },
 ];
 const MODS = [
   ['Core', 'coordinates agents, tools and controls'],

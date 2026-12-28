@@ -7,7 +7,7 @@ import { DemoButton } from './Demo';
 import { setPaused, useMotion } from '@/lib/motion';
 
 const LINKS = [
-  ['/#agents', 'How it works'], ['/#platform', 'Platform'], ['/#applications', 'Solutions'],
+  ['/#agents', 'How it works'], ['/#platform', 'Platform'], ['/solutions', 'Solutions'],
   ['/trust', 'Trust and governance'], ['/technology', 'Technology'], ['/about', 'About'],
 ];
 
@@ -33,7 +33,7 @@ export function Nav() {
         <Link className="logo-link" href="/" aria-label="AvantiQ home"><Logo /></Link>
         <ul className={'links' + (open ? ' open' : '')} id="links">
           {LINKS.map(([href, label]) => (
-            <li key={href}><Link href={href} aria-current={path === href ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</Link></li>
+            <li key={href}><Link href={href} aria-current={path.replace(/(.)\/$/, '$1') === href ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</Link></li>
           ))}
         </ul>
         <DemoButton />
@@ -72,6 +72,14 @@ export function Effects() {
     addEventListener('scroll', on, { passive: true });
     return () => { removeEventListener('scroll', on); cancelAnimationFrame(ticking); };
   }, [path, motion]);
+
+  /* phone swipe rows with nothing focusable inside must still be reachable by keyboard */
+  useEffect(() => {
+    if (!matchMedia('(max-width:640px)').matches) return;
+    document.querySelectorAll('main ul, main ol, .deck, .ctl').forEach(el => {
+      if (el.scrollWidth > el.clientWidth && getComputedStyle(el).overflowX === 'auto' && !el.querySelector('a,button,input,[tabindex]')) el.tabIndex = 0;
+    });
+  }, [path]);
 
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);

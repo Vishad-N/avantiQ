@@ -2,7 +2,7 @@ import { Block, PageHead } from '@/components/Page';
 import { RingsArt } from '@/components/viz/Heroes';
 import { Commitments, Controls, DataMap } from '@/components/viz/Trust';
 
-export const metadata = { title: 'Trust and governance', description: 'How AvantiQ keeps access, model use, data and business authority under your control, and who is responsible for what.' };
+export const metadata = { title: 'AI Governance and Trust', description: 'How AvantiQ keeps access, model use, data and business authority under your control, and who is responsible for what.' };
 
 const CONTROLS = [
   ['Identity and access', 'People sign in with Microsoft Entra ID. Protected actions need the right role, and each application also enforces access to its own business records.'],

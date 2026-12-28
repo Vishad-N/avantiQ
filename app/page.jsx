@@ -54,9 +54,22 @@ const START = [['Select', 'One business problem and its users.', 'lens'], ['Map'
 
 const Chain = ({ items }) => <ol className="chain">{items.map(i => <li key={i}>{i}</li>)}</ol>;
 
+/* structured data: only facts the pages themselves state */
+const SITE = 'https://avantiq.ai/';
+const LD = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', '@id': `${SITE}#soothsayer`, name: 'Soothsayer Analytics', url: 'https://soothsayeranalytics.com/' },
+    { '@type': 'WebSite', '@id': `${SITE}#website`, url: SITE, name: 'AvantiQ', inLanguage: 'en-US', publisher: { '@id': `${SITE}#soothsayer` } },
+    { '@type': 'SoftwareApplication', name: 'AvantiQ', url: SITE, applicationCategory: 'BusinessApplication', operatingSystem: 'Web',
+      description: 'A reusable multi-agent platform to build, govern and scale enterprise AI applications.', publisher: { '@id': `${SITE}#soothsayer` } },
+  ],
+};
+
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LD) }} />
       <section className="sec hero" aria-labelledby="h1">
         <HeroField />
         <div className="wrap hero-grid">

@@ -13,8 +13,13 @@ const outfit = Outfit({ subsets: ['latin'], weight: ['600'], variable: '--font-o
 const inter = Inter({ subsets: ['latin'], weight: ['400', '600'], variable: '--font-inter', display: 'swap' });
 
 export const metadata = {
+  metadataBase: new URL('https://avantiq.ai'),
   title: { default: 'AvantiQ | Enterprise Agentic AI Platform', template: '%s | AvantiQ' },
-  description: 'Accelerate AI adoption with a reusable multi-agent platform that brings together your business knowledge, enterprise systems, intelligent workflows and governance.',
+  description: 'A reusable multi-agent platform to build, govern and scale enterprise AI applications with your business knowledge, systems and workflows.',
+  /* './' resolves to each page's own address */
+  alternates: { canonical: './' },
+  openGraph: { type: 'website', siteName: 'AvantiQ', locale: 'en_US', url: './' },
+  twitter: { card: 'summary_large_image' },
   /* the Vercel preview is staging: keep it out of search results. The SiteGround build is indexable. */
   robots: process.env.VERCEL ? { index: false, follow: false } : undefined,
 };

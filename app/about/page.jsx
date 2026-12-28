@@ -4,7 +4,7 @@ import { Principles, Since, WorkPath } from '@/components/viz/About';
 import Engagement from '@/components/Engagement';
 import Soothsayer from '@/components/Soothsayer';
 
-export const metadata = { title: 'About', description: 'AvantiQ is Soothsayer Analytics’ platform for building AI agent applications around business processes.' };
+export const metadata = { title: 'About Soothsayer Analytics', description: 'AvantiQ is Soothsayer Analytics’ platform for building AI agent applications around business processes.' };
 
 const PRINCIPLES = [
   ['Clear responsibilities', 'Make agent responsibilities clear.'],

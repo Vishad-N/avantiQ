@@ -1,6 +1,6 @@
 import { Block, PageHead } from '@/components/Page';
 
-export const metadata = { title: 'FAQ', description: 'Common questions about AvantiQ: getting started, control and data, cost, and the developer experience.' };
+export const metadata = { title: 'Enterprise AI Platform FAQ', description: 'Common questions about AvantiQ: getting started, control and data, cost, and the developer experience.' };
 
 const GROUPS = [
   ['Getting started', [

@@ -5,7 +5,7 @@ import { Block, Know, PageHead } from '@/components/Page';
 import { TrioArt } from '@/components/viz/Heroes';
 import { SOLUTIONS, areaOf } from '@/lib/solutions';
 
-export const metadata = { title: 'Solutions', description: 'Example AvantiQ applications for accounts payable, financial research, manufacturing disruption, risk detection, customer support and your own processes.' };
+export const metadata = { title: 'Enterprise AI Agent Solutions', description: 'Example AvantiQ applications for accounts payable, financial research, manufacturing disruption, risk detection, customer support and your own processes.' };
 
 export default function Solutions() {
   return (

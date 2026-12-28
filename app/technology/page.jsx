@@ -3,7 +3,7 @@ import ArchExplorer from '@/components/viz/ArchExplorer';
 import { StackArt } from '@/components/viz/Heroes';
 import { Integrations, ToolRows } from '@/components/viz/Tech';
 
-export const metadata = { title: 'Technology', description: 'AvantiQ Core, Initializr, Domain Studio, Admin, integrations, the technology stack and developer enablement, in detail.' };
+export const metadata = { title: 'Multi-Agent Platform Architecture', description: 'AvantiQ Core, Initializr, Domain Studio, Admin, integrations, the technology stack and developer enablement, in detail.' };
 
 const PARTS = [
   ['Core execution and orchestration', 'Shared interfaces for agents, workflows, prompts, context, tools, model services and memory through a common execution foundation. Each process can use native or LangGraph orchestration.', 'Teams reuse common capabilities instead of rebuilding them for each project.'],

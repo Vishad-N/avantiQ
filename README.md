@@ -6,8 +6,8 @@ website reviews of 23 and 26 December 2026 (see `REVIEW-RESPONSE.md`). The origi
 ```
 npm install
 npm run dev              # http://localhost:3000
-npm run build            # static site in out/
-npm start                # serve out/ with PHP, so the form works too
+npm run build
+npm start                # the production server, form included
 ```
 
 ## Branches
@@ -22,39 +22,27 @@ git push
 git checkout main
 ```
 
-## Deploying to SiteGround
+## Deploying to SiteGround (Node.js project)
 
-`.github/workflows/deploy-siteground.yml` builds the site and copies it over SSH on every push to
-`production`. Before copying, it saves the current site to `~/site-backups/` on the server.
+1. Client Area > Websites > Node.js Projects: connect this GitHub repository and pick the `production` branch.
+2. Build command `npm run build`, start command `npm start`, Node.js 20.9 or later.
+3. Environment variables (set before the first build):
+   - `DEMO_WEBHOOK_URL`: where demo requests are sent.
+   - `NEXT_PUBLIC_GA_ID`: Google Analytics 4 ID. Changing it needs a new deploy.
+4. Attach `avantiq.ai` to the app and turn on SSL with HTTPS enforcement.
 
-One-time setup:
-
-1. Make a key without a passphrase: `ssh-keygen -t ed25519 -f ~/.ssh/avantiq_deploy` (press Enter twice).
-2. SiteGround Site Tools > Devs > SSH Keys Manager > Import: paste `avantiq_deploy.pub`.
-   The same screen shows the host name and user name.
-3. GitHub repo > Settings > Secrets and variables > Actions: add the secrets `SG_HOST`, `SG_USER` and
-   `SG_SSH_KEY` (the whole private key file). If the site folder is not `www/avantiq.ai/public_html`,
-   add the variable `SG_PATH`.
-4. GitHub repo > Actions > Deploy to SiteGround > Run workflow, choosing the `production` branch.
-5. For the demo form, create `demo-config.php` **beside** `public_html/`, not inside it:
-   `<?php return 'https://your-endpoint.example/intake';`
-6. In Site Tools, turn on SSL and, under Speed, the Dynamic Cache and CDN.
-
-Files removed from the build stay on the server; delete old ones in File Manager if needed.
-
-The site must sit at the domain root; asset paths start with `/`.
+Every push to `production` then builds and deploys.
 
 ## Before publishing
 
-- **Demo form.** See step 5 above. The form confirms receipt only after that endpoint returns 2xx; until then it says nothing was sent. The two emails in the blueprint (section C1) belong in the service behind the webhook.
+- **Demo form.** It confirms receipt only after `DEMO_WEBHOOK_URL` returns 2xx; until then it says nothing was sent. The two emails in the blueprint (section C1) belong in the service behind the webhook.
 - **Privacy and Terms.** `app/privacy` and `app/terms` are holding pages until the legal text is supplied.
 - **Screenshots.** The page shows the admin screens redrawn as HTML (`components/Screens.jsx`,
   `components/Panels.jsx`), with internal file names and run identifiers replaced and the figures labeled
   as demo figures. The raw captures are no longer published. The end-user application
   (`components/InvoiceReview.jsx`), the workflow scenarios and the solution flows are labeled
   "Illustrative"; replace them with real application screens when available.
-- **Analytics.** Add the repository variable `GA_ID` (the Google Analytics 4 ID) and run the deploy again.
-  With no ID, no analytics code loads. Confirm the cookie notice and privacy wording with legal first.
+- **Analytics.** With no `NEXT_PUBLIC_GA_ID`, no analytics code loads. Confirm the cookie notice and privacy wording with legal first.
 - **Search indexing.** Builds on Vercel (staging) are marked `noindex`. Other builds, including the
   SiteGround one, are indexable. Protect the Vercel project with Deployment Protection if staging must be private.
 - **LinkedIn** link is left out until a URL is supplied.

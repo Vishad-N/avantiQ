@@ -21,7 +21,7 @@ const TOUR = [
   { id: 'dashboard', tab: 'Inspect runs', screen: 'Admin Dashboard',
     alt: 'Admin Dashboard screen with use case, workflow run, cost and token totals, a monthly chart and a list of recent workflow runs.',
     beats: [
-      { r: [197, 46, 700, 128], title: 'One operational view', text: 'Use cases, runs, tokens and estimated cost. Run success means a run completed, not that its answer was accurate.' },
+      { r: [197, 46, 700, 128], title: 'One operational view', text: 'Use cases, runs, tokens and estimated cost. A completed run shows the workflow ran, not that its answer was correct.' },
       { r: [197, 549, 1100, 320], title: 'Every run, with its identifier', text: 'Recent runs show status, use case, workflow, start time, cost and tokens.' },
     ] },
   { id: 'analytics', tab: 'Track usage', screen: 'Analytics',
@@ -125,6 +125,7 @@ export default function Walkthrough() {
       <p className="foot-note">Screens redrawn from an AvantiQ development environment so they stay sharp, with internal file names and identifiers replaced. These are demo figures, not verified customer results, and costs shown are estimates.</p>
       <dialog ref={full} className="full-shot" aria-label={`${shot.screen}, full screen`} onClose={() => setFull(false)} onClick={e => { if (e.target === full.current) full.current.close(); }}>
         <button type="button" className="x" aria-label="Close" onClick={() => full.current.close()}>×</button>
+        <ol className="full-notes">{shot.beats.map(b => <li key={b.title}><b>{b.title}.</b> {b.text}</li>)}</ol>
         <div ref={big}>
           <div role="img" aria-label={shot.alt}>{isFull && <Screen id={shot.id} k={Math.max(bigW, 900) / W} />}</div>
         </div>

@@ -188,7 +188,7 @@ const TILES = [
   ['Total Cost', '≈$0.53', 'Estimated from 133 runs', 'var(--gold)'], ['Total Tokens', '318.4K', 'Selected 30-day period', '#8AA19B'],
 ];
 const SUBTILES = [
-  ['Run success rate', '92.7%', '153 successful of 165'], ['Average tokens per run', '1.9K', 'Across the selected period'],
+  ['Completed runs', '92.7%', '153 of 165 runs'], ['Average tokens per run', '1.9K', 'Across the selected period'],
   ['Healthy use-case coverage', '6/9', 'Reporting ready status'], ['Cost visibility', '80.6%', '22 runs without cost data'],
 ];
 
@@ -218,7 +218,7 @@ function Dashboard() {
       <Box x={1620} y={297} w={272} h={240} className="ux-card">
         <T x={13} y={9} className="ux-h">Workflow Runs</T>
         <span className="ux-donut" style={{ left: 31, top: 92 }}><b>165<small>Total</small></b></span>
-        {[['Successful', 153, '#2F7A55'], ['Running', 10, 'var(--gold)'], ['Failed', 2, '#C4373A'], ['Unknown', 0, '#6B7C78']].map(([l, n, c], i) => (
+        {[['Completed', 153, '#2F7A55'], ['Running', 10, 'var(--gold)'], ['Failed', 2, '#C4373A'], ['Unknown', 0, '#6B7C78']].map(([l, n, c], i) => (
           <span key={l} className="ux-key" style={{ top: 102 + i * 18.5 }}><i style={{ background: c }} />{l}<b>{n}</b></span>
         ))}
       </Box>
@@ -227,14 +227,14 @@ function Dashboard() {
         <Box x={1583} y={12} w={105} h={19} className="ux-btn">View workflow runs →</Box>
         <Table x={0} y={44} w={1695} cols={[7, 160, 466, 806, 1146, 1452, 1606]}
           head={['STATUS', 'RUN ID', 'USE CASE', 'WORKFLOW', 'START TIME', 'COST', 'TOKENS']}
-          rows={RUNS.map(([id, app, flow, time, cost, tokens]) => [<span className="ux-status">Succeeded</span>, id, app, flow, `Dec 16, 2026, ${time}`, cost, tokens])} />
+          rows={RUNS.map(([id, app, flow, time, cost, tokens]) => [<span className="ux-status">Completed</span>, id, app, flow, `Dec 16, 2026, ${time}`, cost, tokens])} />
       </Box>
       <Box x={197} y={881} w={801} h={200} className="ux-card">
         <T x={13} y={9} className="ux-h">Model Cost Breakdown <em className="xs">This month</em></T>
         <Table x={0} y={44} w={801} rowH={41} cols={[6, 229, 341, 437, 557, 717]}
           head={['PROVIDER / MODEL', 'LLM CALLS', 'TOKENS', 'FALLBACKS', 'COST', 'SHARE']}
-          rows={[['azure', '55', '152.3K', '≈$0.33', '62.4%'], ['azure', '128', '161.1K', '≈$0.20', '37.3%'], ['azure-openai', '9', '5K', '≈$0.001269', '0.2%']]
-            .map(([p, calls, tok, cost, share]) => [<><b>{p}</b><br /><em>gpt-5.4-mini-2026-03-17</em></>, calls, tok, '0', cost, share])} />
+          rows={[['Provider A', '55', '152.3K', '≈$0.33', '62.4%'], ['Provider A', '128', '161.1K', '≈$0.20', '37.3%'], ['Provider B', '9', '5K', '≈$0.001269', '0.2%']]
+            .map(([p, calls, tok, cost, share]) => [<><b>{p}</b><br /><em>Sample model</em></>, calls, tok, '0', cost, share])} />
       </Box>
       {[
         ['Use Case Cost Breakdown', 1010, [['ap-ai-workflow', 50, '≈$0.50'], ['financial-research-assistant', 2, '≈$0.02'], ['production-disruption-command-center', 1, '≈$0.009131'], ['red-flag-detection-assistant', 1, '≈$0.004772'], ['ar-ai-workflow', 1, '≈$0.001269']]],
@@ -264,8 +264,8 @@ function Analytics() {
         <span className="ux-t ux-h" style={{ left: 9, top: 8 }}>Model Cost & Routing <em className="xs">30-day call-level usage</em></span>
         <Table x={0} y={32} w={1042} rowH={43} cols={[7, 165, 461, 546, 682, 785, 930]}
           head={['PROVIDER', 'MODEL / ROUTE', 'CALLS', 'FALLBACKS', 'TOKENS', 'COST', 'SOURCE']}
-          rows={[['azure', 'Direct route', '55', '152.3K', '≈$0.3333'], ['azure', 'azure:gpt-5.4-mini', '128', '161.1K', '≈$0.1993'], ['azure-openai', 'azure-openai:gpt-5.4…', '9', '5K', '≈$0.001269']]
-            .map(([p, route, calls, tok, cost]) => [<b>{p}</b>, <>gpt-5.4-mini-2026-03-17<br /><em>{route}</em></>, calls, '0', tok, cost, 'Estimated'])} />
+          rows={[['Provider A', 'Direct route', '55', '152.3K', '≈$0.3333'], ['Provider A', 'Configured route', '128', '161.1K', '≈$0.1993'], ['Provider B', 'Fallback route', '9', '5K', '≈$0.001269']]
+            .map(([p, route, calls, tok, cost]) => [<b>{p}</b>, <>Sample model<br /><em>{route}</em></>, calls, '0', tok, cost, 'Estimated'])} />
       </Box>
       <Box x={1237} y={536} w={652} h={184} className="ux-card">
         <span className="ux-t ux-h" style={{ left: 9, top: 8 }}>Content Safety <em className="xs">Latest 100 matching runs</em></span>

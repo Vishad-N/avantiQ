@@ -14,7 +14,7 @@ const inter = Inter({ subsets: ['latin'], weight: ['400', '600'], variable: '--f
 
 export const metadata = {
   metadataBase: new URL('https://avantiq.ai'),
-  title: { default: 'AvantiQ | Enterprise Agentic AI Platform', template: '%s | AvantiQ' },
+  title: { default: 'AvantiQ: Enterprise Agentic AI Platform', template: '%s | AvantiQ' },
   description: 'A reusable multi-agent platform to build, govern and scale enterprise AI applications with your business knowledge, systems and workflows.',
   /* './' resolves to each page's own address */
   alternates: { canonical: './' },

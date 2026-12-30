@@ -1,22 +1,76 @@
 'use client';
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { CONFIRMED, LINKS } from '@/lib/confirm';
 
 const Ctx = createContext(() => {});
-export const useDemo = () => useContext(Ctx);
-export const AREAS = ['Platform overview','Intelligent Accounts Payable','Financial Intelligence and Research','Manufacturing Disruption Intelligence','Risk and Red Flag Detection','Intelligent Customer Support','Custom use case','Trust and governance','Developer walkthrough','First workflow discussion'];
 
-export function DemoButton({ area = 'Platform overview', className = 'btn btn-p', children = 'Request a Demo' }) {
-  const open = useDemo();
-  return <button type="button" className={className} onClick={() => open(area)} aria-haspopup="dialog">{children}</button>;
+/* the hidden source value: the page and the part of it the button sits in, e.g. "solutions#accounts-payable" */
+const sourceOf = el => {
+  const page = location.pathname.replace(/^\/|\/$/g, '') || 'home';
+  const part = el.closest('section[id], footer, header');
+  return part ? `${page}#${part.id || part.tagName.toLowerCase()}` : page;
+};
+
+export function DemoButton({ className = 'btn btn-p', children = 'Request a Demo' }) {
+  const open = useContext(Ctx);
+  return <button type="button" className={className} onClick={e => open(sourceOf(e.currentTarget))} aria-haspopup="dialog">{children}</button>;
 }
+
+const LEAD = 'Tell us about a process that takes too much time or carries too much risk. We will demonstrate a relevant workflow and discuss how AvantiQ can support your requirements.';
+
+/* one form, in the dialog and in the last Home section. Without `source` it names itself after where it sits. */
+export function DemoForm({ source, onSent }) {
+  const [state, setState] = useState({ step: 'idle' });
+
+  async function send(e) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = Object.fromEntries(new FormData(form));
+    setState({ step: 'sending' });
+    try {
+      const r = await fetch('/api/demo/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, source: source ?? sourceOf(form) }) });
+      if (r.ok) { onSent?.(); return setState({ step: 'sent' }); }
+      const body = await r.json().catch(() => ({}));
+      setState({ step: 'failed', message: body.error });
+    } catch {
+      setState({ step: 'failed' });
+    }
+  }
+
+  if (state.step === 'sent') return <p className="lead" role="status">Thank you. We will contact you to arrange a demonstration.</p>;
+  return (
+    <form className="form" onSubmit={send}>
+      <label className="full">Name<input name="name" required autoComplete="name" /></label>
+      <label>Work email<input name="email" type="email" required autoComplete="email" /></label>
+      <label>Company<input name="company" required autoComplete="organization" /></label>
+      {CONFIRMED.countryField && <label className="full">Country or region (optional)<input name="country" autoComplete="country-name" /></label>}
+      <label className="full">Which process would you like to improve? (optional)<textarea name="process" rows={3} maxLength={1000} /></label>
+      <label className="trap" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
+      <p className="fine full">Please do not submit credentials or confidential business documents. See our <a href={LINKS.privacy} target="_blank" rel="noopener">Privacy Policy</a>.</p>
+      <button className="btn btn-p full" type="submit" disabled={state.step === 'sending'}>{state.step === 'sending' ? 'Sending' : 'Request a Demo'}</button>
+      <p className="fine full err" role="alert">
+        {state.step === 'failed' && <>{state.message || 'Your request could not be sent. Please try again.'} You can also email <a href="mailto:info@soothsayeranalytics.com?subject=AvantiQ%20demo%20request">info@soothsayeranalytics.com</a>.</>}
+      </p>
+    </form>
+  );
+}
+
+export const DemoIntro = ({ id }) => (
+  <>
+    <h2 id={id}>Which Process Would You Start With?</h2>
+    <p className="lead small">{LEAD}</p>
+  </>
+);
 
 export function DemoProvider({ children }) {
   const ref = useRef(null);
-  const [area, setArea] = useState(AREAS[0]);
-  const [state, setState] = useState({ step: 'idle' });
-  const open = useCallback(a => {
-    setArea(a);
-    setState(s => (s.step === 'sent' ? { step: 'idle' } : s));
+  const [source, setSource] = useState('home');
+  /* a sent form is replaced by a fresh one the next time the dialog opens */
+  const [round, setRound] = useState(0);
+  const sent = useRef(false);
+  const open = useCallback(from => {
+    setSource(from);
+    if (sent.current) { sent.current = false; setRound(n => n + 1); }
     ref.current?.showModal();
   }, []);
   useEffect(() => {
@@ -26,49 +80,13 @@ export function DemoProvider({ children }) {
     return () => d.removeEventListener('click', backdrop);
   }, []);
 
-  async function send(e) {
-    e.preventDefault();
-    const data = Object.fromEntries(new FormData(e.currentTarget));
-    setState({ step: 'sending' });
-    try {
-      const r = await fetch('/api/demo/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, page: location.href }) });
-      if (r.ok) return setState({ step: 'sent' });
-      const body = await r.json().catch(() => ({}));
-      setState({ step: 'failed', message: body.error });
-    } catch {
-      setState({ step: 'failed' });
-    }
-  }
-
   return (
     <Ctx.Provider value={open}>
       {children}
       <dialog ref={ref} aria-labelledby="f-title">
         <button type="button" className="x" aria-label="Close" onClick={() => ref.current.close()}>×</button>
-        <h2 id="f-title">See how AvantiQ handles a business workflow.</h2>
-        {state.step === 'sent' ? (
-          <p className="lead" role="status">Thank you for your interest in AvantiQ. Your request has been received. Our team will contact you to discuss the next step.</p>
-        ) : (
-          <>
-            <p className="lead small">A guided walkthrough of an example business workflow, from the first request to a human decision, with reviewed knowledge, the Admin workspace and cost visibility.</p>
-            <form className="form" onSubmit={send}>
-              <label>Name<input name="name" required autoComplete="name" /></label>
-              <label>Work email<input name="email" type="email" required autoComplete="email" /></label>
-              <label>Company<input name="company" required autoComplete="organization" /></label>
-              <label>Role (optional)<input name="role" autoComplete="organization-title" /></label>
-              <label className="full">Area of interest (optional)
-                <select name="area" value={area} onChange={e => setArea(e.target.value)}><option value="">Not sure yet</option>{AREAS.map(a => <option key={a}>{a}</option>)}</select>
-              </label>
-              <label className="full">Brief description of your use case (optional)<textarea name="description" rows={3} maxLength={1000} /></label>
-              <label className="trap" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
-              <p className="fine full">Please do not submit credentials or confidential business documents. See our <a href="/privacy/" target="_blank" rel="noopener">Privacy Notice</a> for information about how your details are handled.</p>
-              <button className="btn btn-p full" type="submit" disabled={state.step === 'sending'}>{state.step === 'sending' ? 'Sending' : 'Submit'}</button>
-              <p className="fine full err" role="alert">
-                {state.step === 'failed' && <>{state.message || 'Your request could not be sent. Please try again.'} You can also email <a href="mailto:info@soothsayeranalytics.com?subject=AvantiQ%20demo%20request">info@soothsayeranalytics.com</a>.</>}
-              </p>
-            </form>
-          </>
-        )}
+        <DemoIntro id="f-title" />
+        <DemoForm key={round} source={source} onSent={() => { sent.current = true; }} />
       </dialog>
     </Ctx.Provider>
   );

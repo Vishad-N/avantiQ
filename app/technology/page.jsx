@@ -10,7 +10,7 @@ const PARTS = [
   ['Agents and workflow contracts', 'Each agent has a defined task, defined inputs and an expected result. Request, workflow and conversation context is carried through the process.', 'Behavior is reviewable and every team builds to the same contracts.'],
   ['Prompts, memory and caching', 'Prompt templates, application context and supported memory services guide agent behavior. Optional response caching can reduce repeated model calls.', 'Continuity where configured, and less repeated work for eligible requests.'],
   ['Tools and connector extension points', 'Registered tools read authorized records, query implemented data sources or call configured APIs. Teams add application-specific tools.', 'Integrations are built once and reused.'],
-  ['Model selection and fallbacks', 'Azure OpenAI, OpenAI, OpenRouter and Ollama through shared request contracts and configured route policy, with timeouts and fallbacks set by your team.', 'You keep flexibility over providers.'],
+  ['Model selection and fallbacks', 'Supported leading LLMs and model providers through shared request contracts and configured route policy, with timeouts and fallbacks set by your team.', 'You keep flexibility over providers.'],
   ['Authorization and guardrails', 'Sign-in with Microsoft Entra ID, role checks on protected actions and configurable safety checks. Azure AI Content Safety and Prompt Shields can be added where configured.', 'Controls are applied consistently across applications.'],
   ['Reliability controls', 'Retries with increasing wait times, time limits for requests and workflows, and limits on simultaneous work and model-call rates.', 'Temporary failures and workload are managed rather than improvised.'],
   ['Traces, usage and cost', 'Linked execution identifiers connect runs to Langfuse traces, with OpenTelemetry, metrics and logging. Cost is provider-reported, estimated or unavailable.', 'Teams can investigate issues and see where usage goes.'],
@@ -33,7 +33,7 @@ const STACK = [
 export default function Technology() {
   return (
     <>
-      <PageHead eyebrow="For technical teams" title="The foundation behind your AI applications." lead="Give your teams a consistent way to build AI applications, connect business systems and manage operations, while retaining ownership of their applications and data." area="Developer walkthrough" cta="Request a developer walkthrough" art={<StackArt />} />
+      <PageHead eyebrow="For Technical Teams" title="The Foundation Behind Your AI Applications." lead="Give your teams a consistent way to build AI applications, connect business systems and manage operations, while retaining ownership of their applications and data." cta="Request a Developer Walkthrough" art={<StackArt />} />
       <Block white title="Architecture" id="architecture" lead="Applications on top, AvantiQ Core in the middle, Initializr, Domain Studio and Admin alongside.">
         <ArchExplorer parts={PARTS} />
         <Know>Features depend on the application adopting and configuring the relevant platform capabilities. Registering a tool does not grant access to a business system. Capacity across multiple running instances still needs planning at deployment.</Know>
@@ -42,7 +42,7 @@ export default function Technology() {
         <ToolRows tools={TOOLS} />
         <Know>Initializr generates a validated starting project; it does not create repositories, assign permissions or release the application. A document or specification cannot create an unimplemented algorithm, connector or permission. Published documents are not attached wholesale to every prompt. Semantic retrieval is not assumed to be enabled everywhere. Skill releases are versioned, and applications adopt a specific release and restart to load it.</Know>
       </Block>
-      <Block white title="Integrations and stack" id="integrations">
+      <Block white title="Integrations and Stack" id="integrations">
         <Integrations items={STACK} />
         <Know>A connector listed in the catalog may be a scaffold or an optional package. It is not a live connection until it is implemented, configured, permissioned and qualified for your environment.</Know>
       </Block>

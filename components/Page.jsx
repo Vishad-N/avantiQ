@@ -1,16 +1,16 @@
 import { DemoButton } from './Demo';
 import Shapes from './Shapes';
 
-export function PageHead({ eyebrow, title, lead, area, cta, art }) {
+export function PageHead({ eyebrow, title, lead, cta, art }) {
   return (
-    <section className="sec page-hero phero">
+    <section className="sec page-hero phero" id="top">
       <Shapes spec="ring,82%,10%,260,line;drop,93%,58%,90,gold;cells,-3%,62%,130,line;cell,70%,16%,46,tint" />
       <div className="wrap">
         <div>
           <p className="label">{eyebrow}</p>
           <h1>{title}</h1>
           {lead && <p className="lead">{lead}</p>}
-          {cta && <div className="actions"><DemoButton area={area}>{cta}</DemoButton></div>}
+          {cta && <div className="actions"><DemoButton>{cta}</DemoButton></div>}
         </div>
         {art}
       </div>

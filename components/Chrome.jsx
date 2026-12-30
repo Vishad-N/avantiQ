@@ -7,8 +7,8 @@ import { DemoButton } from './Demo';
 import { setPaused, useMotion } from '@/lib/motion';
 
 const LINKS = [
-  ['/#agents', 'How it works'], ['/#platform', 'Platform'], ['/solutions', 'Solutions'],
-  ['/trust', 'Trust and governance'], ['/technology', 'Technology'], ['/about', 'About'],
+  ['/#platform', 'Platform'], ['/solutions', 'Solutions'], ['/#why-avantiq', 'Why AvantiQ?'], ['/#agents', 'How It Works'],
+  ['/trust', 'Trust and Governance'], ['/technology', 'Technology'], ['/about', 'About'],
 ];
 
 export function Nav() {
